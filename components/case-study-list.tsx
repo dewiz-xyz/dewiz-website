@@ -12,7 +12,7 @@ interface Props {
 
 export default function CaseStudyList({ litePsmMetrics }: Props) {
   return (
-    <div className={c.cardGrid}>
+    <div className={c.caseStudyGrid}>
       {CASE_STUDIES.map((study) => (
         <article className={c.caseCard} key={study.title}>
           <a className={c.caseCardMain} href={study.href} target="_blank" rel="noreferrer noopener">

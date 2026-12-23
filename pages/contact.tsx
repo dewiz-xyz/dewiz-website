@@ -58,7 +58,7 @@ export default function Contact() {
           <span className={c.eyebrow}>Inquiry routes</span>
           <h2>Choose the closest path.</h2>
         </div>
-        <div className={c.cardGrid}>
+        <div className={c.contactGrid}>
           {contactRoutes.map((route) => (
             <a className={c.caseCard} href={route.href} key={route.title}>
               <h3>{route.title}</h3>
