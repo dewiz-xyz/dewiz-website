@@ -412,10 +412,7 @@ video.heroDiagram {
   grid-column: 1 / -1;
 }
 
-.splitCards {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-}
-
+.splitCards,
 .textGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -764,6 +761,11 @@ video.heroDiagram {
 }
 
 @media (min-width: 768px) {
+  .splitCards > article {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
   .metricCard:nth-child(2),
   .checkGrid article:nth-child(2) {
     border-top: 0;
