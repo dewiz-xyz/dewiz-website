@@ -714,18 +714,12 @@ video.heroDiagram {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 clamp(36px, 7vw, 92px);
-  border-top: 2px solid var(--accent-cyan);
 }
 
 .teamItem {
   min-height: 100%;
   padding: clamp(26px, 4vw, 42px) 0;
-  border-bottom: 1px solid rgba(0, 178, 226, 0.48);
-}
-
-.teamGrid > :nth-child(3n + 1):nth-last-child(-n + 3),
-.teamGrid > :nth-child(3n + 1):nth-last-child(-n + 3) ~ * {
-  border-bottom: 0;
+  border-top: 1px solid rgba(0, 178, 226, 0.48);
 }
 
 .metricGrid > *,
@@ -766,18 +760,40 @@ video.heroDiagram {
   }
 }
 
+/* The section heading already separates the first row from the previous section. */
+.metricCard:first-child,
+.checkGrid article:first-child,
+.teamItem:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  .metricCard:nth-child(2),
+  .checkGrid article:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (width > 980px) {
+  .metricCard:nth-child(-n + 4) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (width > 1100px) {
+  .teamItem:nth-child(-n + 3) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
 @media (max-width: 1100px) {
   .teamGrid {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .teamGrid > * {
-    border-bottom: 1px solid rgba(0, 178, 226, 0.48);
-  }
-
-  .teamGrid > :last-child {
-    border-bottom: 0;
   }
 }
 
