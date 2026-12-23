@@ -196,7 +196,7 @@
   z-index: 30;
   visibility: hidden;
   border-bottom: 1px solid var(--action-shadow);
-  padding: 88px 20px 24px;
+  padding: 88px 20px 0;
   max-height: 100dvh;
   overflow-y: auto;
   background: var(--bg);
@@ -218,15 +218,12 @@
   transform: translateY(0);
 }
 
-.menu ul {
-  display: grid;
-  gap: clamp(20px, 2.5vw, 36px);
-}
-
 .menu a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 82px;
   border-top: 1px solid rgba(0, 178, 226, 0.52);
-  padding: 18px 4px;
+  padding: 12px 4px;
   background: transparent;
 }
 
