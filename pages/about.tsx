@@ -63,7 +63,7 @@ export default function About() {
           <span className={c.eyebrow}>Values</span>
           <h2>The standards that shape our work.</h2>
         </div>
-        <div className={c.cardGrid}>
+        <div className={c.valuesGrid}>
           {values.map((value) => (
             <article className={c.featureCard} key={value.title}>
               <h3>{value.title}</h3>
