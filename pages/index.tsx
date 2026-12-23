@@ -47,7 +47,7 @@ export default function Home({ skyProtocolValue, litePsmMetrics }: Props) {
         </>
       }
     >
-      <section className={c.hero}>
+      <section className={`${c.hero} ${c.homeHero}`}>
         <div className={c.hero__copy}>
           <span className={c.eyebrow}>DeFi infrastructure for institutions, protocols, and DAOs</span>
           <h1>Engineering the infrastructure behind institutional DeFi.</h1>
@@ -65,6 +65,7 @@ export default function Home({ skyProtocolValue, litePsmMetrics }: Props) {
             </Link>
           </div>
         </div>
+        <div className={c.homeArtwork} aria-hidden="true" />
       </section>
 
       <section className={c.section}>

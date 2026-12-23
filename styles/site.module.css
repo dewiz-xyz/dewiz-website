@@ -113,18 +113,34 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: calc(100dvh - var(--header-full-height));
+  min-height: min(76svh, 730px);
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
   align-items: center;
   gap: clamp(28px, 4vw, 64px);
-  padding: clamp(64px, 10vw, 132px) 0;
+  padding: clamp(64px, 7vw, 104px) 0;
   animation: retroReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.homeHero {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.homeArtwork {
+  width: min(100%, 500px);
+  aspect-ratio: 520 / 460;
+  justify-self: center;
+  background: url("/dewiz-stack.svg") center / contain no-repeat;
+}
+
+.policyHero {
+  min-height: auto;
+  padding-bottom: 0;
+}
+
 .solverHero {
-  grid-template-columns: minmax(0, 1.25fr) minmax(420px, 1fr);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .solverHero .hero__copy {
@@ -132,7 +148,7 @@
 }
 
 .solverHero .hero__copy h1 {
-  max-width: 620px;
+  font-size: clamp(1.1rem, 2vw, 1.72rem);
 }
 
 .hero__copy {
@@ -157,6 +173,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .sectionHeader h2,
@@ -167,7 +184,7 @@
 .hero__copy h1 {
   max-width: 940px;
   font-size: var(--font-size-heading-primary);
-  line-height: 1.34;
+  line-height: 1.44;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -182,11 +199,12 @@
   margin: 0;
   color: var(--text-muted);
   font-size: 1.08rem;
-  line-height: 1.78;
+  line-height: 1.68;
+  text-wrap: pretty;
 }
 
 .hero__copy p {
-  max-width: 720px;
+  max-width: 65ch;
 }
 
 .eyebrow {
@@ -228,21 +246,21 @@
 }
 
 .buttonPrimary {
-  color: var(--text-strong);
-  background: var(--accent-purple);
-  box-shadow: 5px 5px 0 var(--accent-cyan);
+  color: var(--bg);
+  background: var(--accent-cyan);
+  box-shadow: 4px 4px 0 var(--action-shadow);
 }
 
 .buttonSecondary {
   color: var(--text-strong);
-  background: var(--surface);
-  box-shadow: 5px 5px 0 #001010;
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--action-shadow);
 }
 
 .buttonPrimary:hover,
 .buttonSecondary:hover {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--accent-cyan);
+  box-shadow: 2px 2px 0 var(--action-shadow);
 }
 
 .buttonPrimary:active,
@@ -259,51 +277,19 @@
   min-width: 0;
 }
 
-.hero__visual::before {
-  content: "";
-  position: absolute;
-  inset: 8% -6% -4% 10%;
-  border-top: 2px solid var(--accent-cyan);
-  border-right: 2px solid var(--accent-cyan);
-  background: var(--bg-soft);
-  opacity: 0.76;
-  pointer-events: none;
-}
-
-.heroVisualClean::before {
-  content: none;
-}
-
-.heroVisualClean {
-  justify-items: start;
-  transform: translateX(-48px);
-}
-
-.heroVisualClean .heroDiagram {
-  width: min(140%, 780px);
-}
-
 .heroDiagram {
-  position: relative;
-  z-index: 1;
-  width: min(155%, 980px);
-  max-width: none;
+  display: block;
+  width: 100%;
   height: auto;
-  background: transparent;
   mix-blend-mode: screen;
   filter: contrast(1.1) saturate(1.04);
 }
 
-video.heroDiagram {
-  display: block;
-}
-
 .heroPanel {
-  position: relative;
   display: grid;
   gap: 20px;
-  padding: clamp(24px, 4vw, 38px) 0 clamp(24px, 4vw, 38px) clamp(24px, 4vw, 38px);
-  border-left: 2px solid var(--accent-cyan);
+  padding: clamp(22px, 2.5vw, 34px);
+  border-left: 2px solid var(--action-shadow);
   background: var(--bg-soft);
 }
 
@@ -316,6 +302,8 @@ video.heroDiagram {
 }
 
 .heroPanel li {
+  display: grid;
+  grid-template-columns: auto 1fr;
   color: var(--text);
   font-size: 1rem;
   line-height: 1.75;
@@ -330,7 +318,7 @@ video.heroDiagram {
 }
 
 .section {
-  padding: clamp(64px, 9vw, 118px) 0;
+  padding: clamp(40px, 4.25vw, 64px) 0;
   animation: retroReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -344,9 +332,19 @@ video.heroDiagram {
   grid-template-columns: minmax(120px, 0.55fr) minmax(0, 2fr);
   align-items: start;
   gap: 24px clamp(28px, 5vw, 76px);
-  margin-bottom: clamp(34px, 5vw, 58px);
-  padding-top: 18px;
-  border-top: 2px solid var(--accent-cyan);
+  margin-bottom: clamp(28px, 3vw, 42px);
+  padding-top: 24px;
+  border-top: 1px solid var(--action-shadow);
+  position: relative;
+}
+
+.sectionHeader::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 52px;
+  height: 3px;
+  background: var(--accent-cyan);
 }
 
 .sectionHeader h2 {
@@ -362,17 +360,24 @@ video.heroDiagram {
 }
 
 .sourceAsterisk {
+  position: relative;
   display: inline-block;
   margin-left: 0.18em;
   color: inherit;
-  font-size: 0.42em;
+  font-size: max(0.6rem, 0.48em);
   line-height: 1;
   text-decoration: none;
   vertical-align: super;
 }
 
+.sourceAsterisk::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
 .sourceAsterisk:hover {
-  color: inherit;
+  text-decoration: underline;
 }
 
 .metricGrid,
@@ -381,7 +386,7 @@ video.heroDiagram {
 .textGrid,
 .checkGrid {
   display: grid;
-  gap: clamp(24px, 4vw, 52px);
+  gap: clamp(20px, 2.3vw, 32px);
 }
 
 .metricGrid {
@@ -429,13 +434,13 @@ video.heroDiagram {
 
 .policyBody {
   display: grid;
-  max-width: 920px;
+  max-width: 1020px;
   gap: 0;
 }
 
 .policyBody article {
   display: grid;
-  grid-template-columns: minmax(180px, 0.72fr) minmax(0, 2fr);
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr);
   gap: 20px clamp(30px, 5vw, 72px);
   padding: 34px 0;
   border-top: 1px solid rgba(0, 178, 226, 0.52);
@@ -495,7 +500,7 @@ video.heroDiagram {
 }
 
 .metricCard strong {
-  min-height: 2.8em;
+  min-height: 1.6em;
   color: var(--accent-yellow);
   font-family: var(--font-display);
   font-weight: 400;
@@ -526,8 +531,8 @@ video.heroDiagram {
 .textGrid article {
   display: grid;
   gap: 16px;
-  padding: clamp(24px, 3.6vw, 40px);
-  border-left: 2px solid var(--accent-cyan);
+  padding: clamp(24px, 2.55vw, 36px);
+  border-left: 2px solid var(--action-shadow);
   background: var(--bg-soft);
 }
 
@@ -580,6 +585,24 @@ video.heroDiagram {
   line-height: 1.7 !important;
 }
 
+.caseCardMain .eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.caseCardMain .eyebrow::after,
+.linkGrid a[target="_blank"]::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  margin-top: 2px;
+  background: var(--accent-cyan);
+  clip-path: polygon(0 84%, 63% 21%, 21% 21%, 21% 0, 100% 0, 100% 79%, 79% 79%, 79% 37%, 16% 100%);
+}
+
+.caseCard:focus-within,
 .caseCard:hover {
   transform: translate(4px, -4px);
   background: var(--surface-strong);
@@ -625,11 +648,16 @@ video.heroDiagram {
   transform: translateY(0) scale(0.985);
 }
 
+.tokenList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+}
+
 .tokenList span {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-width: 150px;
+  min-width: 0;
   padding: 10px 14px;
 }
 
@@ -648,9 +676,9 @@ video.heroDiagram {
   font-size: 0.78rem;
 }
 
-.tokenList__active {
-  border: 2px solid var(--accent-cyan) !important;
-  background: var(--surface) !important;
+.tokenList .tokenList__active {
+  border-color: var(--accent-cyan);
+  background: var(--surface);
 }
 
 .tokenList__active small {
@@ -658,7 +686,7 @@ video.heroDiagram {
 }
 
 .tokenList__soon {
-  opacity: 0.6;
+  color: var(--text);
 }
 
 .checkGrid article {
@@ -692,20 +720,28 @@ video.heroDiagram {
 
 .ctaBand {
   display: grid;
-  grid-template-columns: minmax(140px, 0.5fr) minmax(0, 1.6fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px clamp(28px, 5vw, 70px);
-  margin: clamp(56px, 9vw, 118px) 0;
+  margin: clamp(36px, 4vw, 56px) 0;
   padding: clamp(30px, 5vw, 54px);
-  border-top: 2px solid var(--accent-cyan);
-  border-bottom: 2px solid var(--accent-cyan);
-  background: var(--surface-strong);
+  border-left: 4px solid var(--accent-cyan);
+  background: var(--surface);
+}
+
+.ctaBand h2 {
+  grid-column: 1;
+  line-height: 1.55;
+}
+
+.ctaBand .buttonPrimary {
+  grid-area: 1 / 2 / 3 / 3;
 }
 
 .teamGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(36px, 7vw, 92px);
+  gap: 0 clamp(28px, 3.5vw, 52px);
 }
 
 .teamItem {
@@ -720,7 +756,7 @@ video.heroDiagram {
 .textGrid > *,
 .checkGrid > *,
 .teamGrid > * {
-  animation: retroReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: retroReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .metricGrid > :nth-child(2n),
@@ -761,6 +797,11 @@ video.heroDiagram {
 }
 
 @media (min-width: 768px) {
+  .metricCard {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
   .splitCards > article {
     grid-row: span 4;
     grid-template-rows: subgrid;
@@ -781,6 +822,17 @@ video.heroDiagram {
 }
 
 @media (width > 1100px) {
+  /* Share label, title and description rows, plus the optional source line. */
+  .caseStudyGrid > article {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
+  .caseCardMain {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
   .teamItem:nth-child(-n + 3) {
     border-top: 0;
     padding-top: 0;
@@ -814,24 +866,16 @@ video.heroDiagram {
   }
 
   .ctaBand {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr;
   }
 
   .ctaBand .buttonPrimary {
-    grid-column: 2;
+    grid-area: auto;
     justify-self: start;
   }
 
-  .heroDiagram {
-    width: min(125%, 760px);
-  }
-
-  .heroVisualClean {
-    transform: translateX(-24px);
-  }
-
-  .heroVisualClean .heroDiagram {
-    width: min(140%, 650px);
+  .homeHero {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 }
 
@@ -860,7 +904,7 @@ video.heroDiagram {
   .hero {
     min-height: auto;
     gap: 36px;
-    padding: 52px 0 66px;
+    padding: 42px 0 30px;
   }
 
   .hero__copy:only-child {
@@ -871,34 +915,22 @@ video.heroDiagram {
     max-width: none;
   }
 
-  .hero__visual {
-    min-height: auto;
+  .homeArtwork {
+    width: min(74%, 300px);
   }
 
-  .hero__visual::before {
-    inset: 8% 0 -4% 8%;
+  .policyHero {
+    padding-bottom: 0;
   }
 
-  .heroVisualClean {
-    transform: none;
-  }
-
-  .heroVisualClean .heroDiagram {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .heroDiagram {
-    width: min(100%, 720px);
-    max-width: 100%;
-  }
-
-  .hero__copy h1 {
-    line-height: 1.45;
-  }
-
+  .hero__copy h1,
   .solverHero .hero__copy h1 {
-    max-width: none;
+    font-size: clamp(1.06rem, 4.8vw, 1.65rem);
+    line-height: 1.5;
+  }
+
+  .homeHero .hero__copy h1 {
+    font-size: clamp(1rem, 4.3vw, 1.65rem);
   }
 
   .hero__copy p,
@@ -911,7 +943,7 @@ video.heroDiagram {
   }
 
   .section {
-    padding: 64px 0;
+    padding: 34px 0;
   }
 
   .sectionHeader {

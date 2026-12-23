@@ -6,7 +6,6 @@ import {
   type HeaderScrollState,
 } from "./header-scroll-state";
 import LogoHatM from "../public/logo-hat-m.svg";
-import HatS from "../public/hat-s.svg";
 import c from "./header.module.css";
 
 const navLinks = [
@@ -80,14 +79,11 @@ export default function Header() {
       }
     >
       <div className={c.header__content}>
-        <picture className={c.logo}>
+        <div className={c.logo}>
           <Link href="/" className={c.logo__full} aria-current={currentRoute("/")}>
             <LogoHatM aria-label="Dewiz home" role="img" />
           </Link>
-          <Link href="/" className={c.logo__hat_s} aria-current={currentRoute("/")}>
-            <HatS aria-label="Dewiz home" role="img" />
-          </Link>
-        </picture>
+        </div>
         <nav className={c.nav} aria-label="Main navigation">
           <ul>
             {navLinks.map((link) => (

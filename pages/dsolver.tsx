@@ -86,7 +86,7 @@ export default function DSolver({ skyProtocolValue, litePsmMetrics }: Props) {
             </a>
           </div>
         </div>
-        <div className={`${c.hero__visual} ${c.heroVisualClean}`}>
+        <div className={c.hero__visual}>
           <video
             ref={videoRef}
             className={c.heroDiagram}
