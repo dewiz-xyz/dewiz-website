@@ -1,7 +1,7 @@
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   text-align: left;
@@ -17,8 +17,10 @@
 
 .avatar img {
   clip-path: circle(50%);
-  max-width: 96px;
-  max-height: 96px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
 .content {
@@ -50,13 +52,12 @@
 .description {
   color: var(--text-muted);
   font-size: 0.92rem;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
 @media (max-width: 767.99px) {
   .description {
-    font-size: 0.92rem;
-    line-height: 1.9;
+    font-size: 1rem;
   }
 }
 
@@ -76,11 +77,6 @@
   .card {
     grid-template-columns: 72px minmax(0, 1fr);
     gap: 16px;
-  }
-
-  .avatar img {
-    max-width: 72px;
-    max-height: 72px;
   }
 
   .name {

@@ -26,7 +26,7 @@ export default function CookiePolicy() {
       title="Cookie Policy"
       description="Dewiz cookie policy for analytics consent, Google Analytics cookies, and basic website behavior tracking."
     >
-      <section className={c.hero}>
+      <section className={`${c.hero} ${c.policyHero}`}>
         <div className={c.hero__copy}>
           <span className={c.eyebrow}>Cookie Policy</span>
           <h1>How Dewiz uses analytics cookies.</h1>

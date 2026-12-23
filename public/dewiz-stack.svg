@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10 20 0 40 10 20 20Z" stroke="#12505a" stroke-width=".8"/>
+    </pattern>
+    <g id="board" stroke-linejoin="round">
+      <path d="M86 0v18l174 87 174-87V0" fill="#042c36" stroke="#15889d" stroke-width="2"/>
+      <path d="M260 87v18l174-87V0" fill="#063f4a"/>
+      <path d="M86 0l174-87L434 0l-174 87Z" fill="#003239" stroke="#58d9e9" stroke-width="2"/>
+      <path d="M86 0l174-87L434 0l-174 87Z" fill="url(#grid)"/>
+      <path d="m106 0 154-77L414 0l-154 77Z" stroke="#138093"/>
+      <path d="m112 22 24 12m5 2 6 3m5 2 6 3" stroke="#5fddf1" stroke-width="4"/>
+      <path d="m378 37 8-4m5-2 8-4m5-2 8-4" stroke="#f5bf45" stroke-width="4"/>
+    </g>
+    <path id="star" d="M-3-12h6v9h9v6H3v9h-6V3h-9v-6h9Z"/>
+    <g id="traces" stroke="#268697" stroke-width="1.5">
+      <path d="m170 208-65-33H50l-30-15m140 75-71-35H34m150 94-70 35H52l-42 21m175-33-83 42H68m145-24-40 20v28l-61 31"/>
+      <path d="M46 171h8v8h-8zm-16 25h8v8h-8zm18 129h8v8h-8zm16 30h8v8h-8zm44 55h8v8h-8z" fill="#003239"/>
+      <path d="m110 268-53-26H18m100 43-65 32" stroke="#54d9e6" stroke-width="2"/>
+      <path d="M14 238h8v8h-8zm35 75h8v8h-8z" fill="#54d9e6" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#traces"/>
+  <use href="#traces" transform="translate(520) scale(-1 1)"/>
+  <path d="m86 330 174 87 174-87m-314 34 140 70 140-70" stroke="#135360" stroke-dasharray="4 6"/>
+  <use href="#board" y="289"/>
+  <use href="#board" y="250"/>
+  <use href="#board" y="211"/>
+  <path d="m158 211 102-51 102 51-102 51Z" fill="#00232b" stroke="#1b99aa" stroke-dasharray="5 5"/>
+  <path d="M180 209v-82m160 82v-64m-40 90v-45m-80 45v-45" stroke="#47cbdc" stroke-dasharray="3 6"/>
+  <!-- The stepped silhouette and square buckle follow the Dewiz mark. -->
+  <g transform="translate(155 53) scale(14)" shape-rendering="crispEdges">
+    <path fill="#016883" d="M3 1h4v1h1v1h1v1h1v3h1v2h1v1h2v1h1v1H0v-1h1v-1h2V9h1V7h1V5h1V3H5V2H3Z"/>
+    <path fill="#24bddb" d="M3 0h4v1h1v1h1v1h1v3h1v2h1v1h2v1h1v1H0v-1h1V9h2V8h1V6h1V4h1V2H5V1H3Z"/>
+    <path fill="#9deef4" d="M3 0h4v1H3zm4 1h1v1H7zM5 4h1v2H5zM4 6h1v1H4zM1 9h3v1H1z"/>
+    <path fill="#0c92b4" d="M8 2h1v1h1v3h1v1H8V5H7V4h1zM4 9h4v1H4zm8 0h2v1h-2z"/>
+    <path fill="#003947" d="M4 7h7v1h1v1H3V8h1z"/>
+    <path fill="#ffc951" fill-rule="evenodd" d="M8 6h3v1h1v2h-1v1H8zM9 7v2h2V7z"/>
+  </g>
+  <g fill="#ffce58">
+    <use href="#star" x="137" y="95"/>
+    <use href="#star" x="376" y="121"/>
+    <path d="M328 56h6v6h-6zM104 139h5v5h-5zM413 161h5v5h-5z"/>
+  </g>
+  <g fill="#75dae7">
+    <use href="#star" transform="translate(303 90) scale(.6)"/>
+    <use href="#star" transform="translate(198 132) scale(.5)"/>
+    <path d="M177 55h5v5h-5zM395 88h6v6h-6zM76 115h5v5h-5z"/>
+  </g>
+</svg>
