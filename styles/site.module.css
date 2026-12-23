@@ -307,18 +307,6 @@ video.heroDiagram {
   background: var(--bg-soft);
 }
 
-.heroPanel::before {
-  content: "01";
-  position: absolute;
-  top: -1.05rem;
-  left: -0.55rem;
-  padding: 0 8px;
-  color: var(--accent-cyan);
-  background: var(--bg);
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-}
-
 .heroPanel ul {
   display: grid;
   gap: 16px;
