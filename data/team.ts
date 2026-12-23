@@ -78,7 +78,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     img: avatarDusan,
     url: "https://x.com/_sunce86",
-    name: "Dusan",
+    name: "Dušan",
     companyRole: "Backend Engineer",
     description:
       "Rust engineer building DeFi execution systems for 5+ years. Enjoys Dota, craft beer, and code that compiles on the first try.",
